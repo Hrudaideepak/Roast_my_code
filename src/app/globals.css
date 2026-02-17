@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-foreground: #ffffff;
+  --color-premium-orange: #ff6a00;
+  --color-premium-yellow: #ffb300;
+  --color-premium-cyan: #00e5ff;
+  
+  --font-sans: "Inter", "Outfit", var(--font-geist-sans), sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", var(--font-geist-mono), monospace;
+
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-vibrate: vibrate 0.1s linear infinite;
+  --animate-scanline: scanline 8s linear infinite;
+  --animate-flicker: flicker 1.5s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+      opacity: 1;
+    }
+    20%, 24%, 55% {
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px var(--color-premium-orange), 0 0 10px var(--color-premium-orange);
+    }
+    to {
+      box-shadow: 0 0 10px var(--color-premium-orange), 0 0 20px var(--color-premium-orange), 0 0 30px var(--color-premium-orange);
+    }
+  }
+
+  @keyframes vibrate {
+    0% { transform: translate(0); }
+    25% { transform: translate(1px, 1px); }
+    50% { transform: translate(-1px, -1px); }
+    75% { transform: translate(1px, -1px); }
+    100% { transform: translate(-1px, 1px); }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+.scanline-overlay {
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(255, 106, 0, 0.05) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Premium Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.premium-text-gradient {
+  background: linear-gradient(to right, #ff6a00, #ffb300);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premium-border-gradient {
+  border: 1px solid transparent;
+  background: linear-gradient(#050505, #050505) padding-box,
+              linear-gradient(to right, #ff6a00, #ffb300) border-box;
+}
+
+.mesh-gradient-premium {
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(25, 100%, 50%, 0.15) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(45, 100%, 50%, 0.1) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(195, 100%, 50%, 0.1) 0, transparent 50%);
+}
